@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package calculator;
+
+service Calculator {
+  rpc CalculateSquareArea(SquareRequest) returns (AreaResponse);
+  rpc CalculateRectangleArea(RectangleRequest) returns (AreaResponse);
+  rpc CalculateTriangleArea(TriangleRequest) returns (AreaResponse);
+  rpc CalculateCircleArea(CircleRequest) returns (AreaResponse);
+}
+
+message SquareRequest {
+  double side = 1;
+}
+
+message RectangleRequest {
+  double width = 1;
+  double height = 2;
+}
+
+message TriangleRequest {
+  double base = 1;
+  double height = 2;
+}
+
+message CircleRequest {
+  double radius = 1;
+}
+
+message AreaResponse {
+  double area = 1;
+}
